@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyword search vs Semantic search</title>
+<style>
+:root{--bg:#f4f5fb;--ink:#1e1b4b;--mut:#5b5f8a;--line:#e3e1f5;--kw:#b45309;--kw-s:#fef3c7;--sem:#5b3df5;--sem-s:#ece9ff;--ok:#0f9d6e}
+*{box-sizing:border-box;margin:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding:28px 20px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:1.9rem;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:6px 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+form{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+label{font-size:.82rem;font-weight:700;display:grid;gap:5px}
+input[type=text],input[type=file]{padding:9px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff;min-width:230px}
+button{background:var(--sem);color:#fff;border:0;border-radius:10px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#status{margin:14px 0;color:var(--mut)}
+.err{background:#fde8eb;color:#97283a;border-radius:10px;padding:12px 14px;font-weight:700;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:9px 10px;border-top:1px solid var(--line)}
+th{color:var(--mut);font-size:.8rem;border-top:0}
+td.k{color:var(--kw);font-weight:700}td.s{color:var(--sem);font-weight:700}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.how div{border-radius:12px;padding:14px;font-size:.9rem}
+.how .a{background:var(--kw-s)}.how .b{background:var(--sem-s)}
+.how b{display:block;margin-bottom:4px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;align-items:start}
+.col h2{font-size:1.15rem;margin-bottom:10px;padding:10px 14px;border-radius:10px}
+.col.k h2{background:var(--kw-s);color:var(--kw)}.col.s h2{background:var(--sem-s);color:var(--sem)}
+.job{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.rk{font-weight:800;font-size:1.1rem;color:var(--mut)}
+.job h4{font-size:.98rem}.job p{color:var(--mut);font-size:.82rem}
+.sc{font-weight:800;font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{background:#e0f7ec;color:var(--ok);border-radius:6px;padding:2px 8px;font-size:.74rem;font-weight:700}
+.tag{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:99px;font-size:.74rem;font-weight:700}
+.both{background:#e0f7ec;color:var(--ok)}.only{background:#eceef7;color:var(--mut)}
+a.ap{font-size:.78rem;color:var(--sem);font-weight:700;margin-left:8px}
+.note{font-size:.85rem;color:var(--mut);margin-top:14px}
+@media(max-width:860px){.cols,.how{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Keyword search vs Semantic search</h1>
+  <p class="sub">Same resume and same city. Two ways of finding and ranking jobs. Each list is ordered from best match to least.</p>
+  <div class="card">
+    <form id="f">
+      <label>Your resume (PDF or DOCX)<input type="file" id="file" accept=".pdf,.docx" required></label>
+      <label>City<input type="text" id="city" value="Pune" placeholder="e.g. Pune"></label>
+      <button id="go" type="submit">Compare both methods</button>
+    </form>
+  </div>
+  <div id="status"></div>
+  <div id="out"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => { const d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; };
+const pct = n => Math.round(n) + '%';
+
+function jobCard(j) {
+  const tag = j.other_rank ? `<span class="tag both">Also in the other list (#${j.other_rank})</span>` : `<span class="tag only">Only in this list</span>`;
+  const apply = j.url ? `<a class="ap" href="${esc(j.url)}" target="_blank" rel="noreferrer">Apply ↗</a>` : '';
+  return `<div class="job"><div class="rk">#${j.rank}</div><div><h4>${esc(j.title)}</h4>
+    <p>${esc(j.company)} · ${esc(j.location)} · ${j.min_years ? j.min_years + '+ yrs asked' : 'experience not stated'}${apply}</p>
+    <div class="chips">${j.matched.slice(0, 5).map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>${tag}</div>
+    <div class="sc">${pct(j.score)}</div></div>`;
+}
+
+function render(d) {
+  const k = d.keyword.summary, s = d.semantic.summary;
+  const row = (name, a, b) => `<tr><td>${name}</td><td class="k">${a}</td><td class="s">${b}</td></tr>`;
+  $('out').innerHTML = `
+    <div class="how">
+      <div class="a"><b>A. Keyword search</b>The 5 skills your resume mentions most were sent to Adzuna as search words:
+        <br><strong>${d.keyword.words.map(esc).join(', ') || 'none found'}</strong><br>Jobs are ranked by the exact words they share with your resume.</div>
+      <div class="b"><b>B. Semantic search</b>The AI read your resume and picked the 2 closest job titles:
+        <br><strong>${d.semantic.roles.map(esc).join(', ')}</strong><br>Those titles were searched, and jobs are ranked by meaning.</div>
+    </div>
+    <div class="card"><table>
+      <tr><th>Measure</th><th>Keyword</th><th>Semantic</th></tr>
+      ${row('Jobs found', k.found, s.found)}
+      ${row('Jobs that appear in both top-10 lists', d.overlap_top10, d.overlap_top10)}
+      ${row('Average skills you match per job (top 10)', k.avg_matched, s.avg_matched)}
+      ${row('Top-10 jobs asking 2+ years more than you have', k.more_exp, s.more_exp)}
+      ${row('Best score', pct(k.top_score), pct(s.top_score))}
+    </table>
+    <p class="note">The two scores are not on the same scale, because keyword mode counts shared words and semantic mode counts meaning. Compare the order and the jobs, not the percentages.</p></div>
+    <div class="cols">
+      <div class="col k"><h2>Keyword results (best to least)</h2>${d.keyword.jobs.map(jobCard).join('') || '<p>No jobs found.</p>'}</div>
+      <div class="col s"><h2>Semantic results (best to least)</h2>${d.semantic.jobs.map(jobCard).join('') || '<p>No jobs found.</p>'}</div>
+    </div>
+    <p class="note">This is one resume and one search, so it shows an example, not proof. Judge for yourself which list suits your resume better.</p>`;
+}
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('out').innerHTML = ''; $('go').disabled = true;
+  $('status').textContent = 'Comparing both methods. This takes a minute or two on the first run…';
+  const fd = new FormData();
+  fd.append('file', $('file').files[0]);
+  fd.append('location', $('city').value);
+  try {
+    const r = await fetch('/compare/run', { method: 'POST', body: fd });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.detail || 'Something went wrong. Try again.');
+    $('status').textContent = '';
+    render(d);
+  } catch (err) {
+    $('status').innerHTML = '<div class="err">' + esc(err.message === 'Failed to fetch' ? 'Cannot reach the backend. Check that python start.py is running.' : err.message) + '</div>';
+  }
+  $('go').disabled = false;
+});
+</script>
+</body>
+</html>

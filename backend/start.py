@@ -1,5 +1,9 @@
 import os
-os.environ["946df0c6"] = input("Adzuna Application ID: ").strip()
-os.environ["4686f8d3d864cc0a5a351fe956da2cf0"] = input("Adzuna Application Key: ").strip()
 import uvicorn
+
+app_id = input("Adzuna Application ID: ").strip()
+app_key = input("Adzuna Application Key: ").strip()
+print("ID length:", len(app_id), "| KEY length:", len(app_key), "(expected 8 and 32)")
+os.environ["ADZUNA_APP_ID"] = app_id
+os.environ["ADZUNA_APP_KEY"] = app_key
 uvicorn.run("main:app", host="0.0.0.0", port=8000)
