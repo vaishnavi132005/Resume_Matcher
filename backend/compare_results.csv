@@ -1,0 +1,31 @@
+job,company,location,keyword_score,keyword_rank,semantic_score,semantic_rank
+AI Developer,EmbarkingOnVoyage Digital Solutions Pvt Ltd,"Pune, Maharashtra",0.0799,5,0.5851,3
+AI Developer,r3 Consultant,"Pune, Maharashtra",0.0573,11,0.5974,1
+AI Developer,Synpulse,"Pune, Maharashtra",0.0667,7,0.4852,14
+Gen AI Developer,NAM Info Pvt Ltd,"Pune, Maharashtra",0.1044,3,0.5734,4
+Senior AI Developer,AGCO Corporation,"Pune, Maharashtra",0.0571,12,0.5071,10
+Senior AI Developer,AGCO,"Pune, Maharashtra",0.0593,10,0.4414,18
+AI Database Developer,Acme Services Private Limited,"Yerwada, Pune",0.0292,21,0.499,12
+AI Agent Developer,Agilysis,"Baner, Pune",0.0502,15,0.3697,26
+AI/ML Developer,Wissen Technology,"Pune, Maharashtra",0.0614,9,0.5953,2
+"Sr Developer, AI",AGCO Corporation,"Pune, Maharashtra",0.0186,27,0.4877,13
+"Sr Developer, AI",AGCO,"Pune, Maharashtra",0.023,24,0.399,25
+Senior Salesforce AI Developer,NVIDIA,"Pune, Maharashtra",0.0461,17,0.4113,24
+"Trainee, AI & PLM Development",Konecranes,"Pune, Maharashtra",0.036,19,0.5301,8
+AI Engineer (AI & Production Support Development),creospan private limited,"Pune, Maharashtra",0.0049,30,0.2868,29
+Agentic AI & Automation Developer,RGBSI,"Pune, Maharashtra",0.1294,1,0.4279,22
+Software Developer AI - AIGent,BMW TechWorks,"Pune, Maharashtra",0.114,2,0.4371,20
+Generative AI and Java Developer,Citigroup,"Pune, Maharashtra",0.0564,13,0.5658,6
+Java Full Stack AI Developer,Jade Global,"Pune, Maharashtra",0.0786,6,0.4488,17
+Mern Stack Developer (AI Enabled),nCircle Tech Pvt. Ltd.,"Warje, Pune",0.0654,8,0.4155,23
+Software Development Engineer (AI),Smart Ship Hub Degital,"Pune, Maharashtra",0.0426,18,0.5149,9
+Software Developer (ML and AI),The other Fruit,"Pune, Maharashtra",0.0994,4,0.5302,7
+Senior AI Full Stack Developer,r3 Consultant,"Pune, Maharashtra",0.0471,16,0.5722,5
+Senior Salesforce Developer (AI-Aware),MiniMed,"Pune, Maharashtra",0.0217,25,0.4408,19
+Senior Salesforce Developer (AI-Aware),MiniMed,"Pune, Maharashtra",0.0258,23,0.5022,11
+AI-Native Business Development Lead,Tekdi Technologies Pvt. Ltd.,"Pune, Maharashtra",0.019,26,0.4304,21
+"Technical Program Manager, Alexa AI Developer Tech",ADCI - Maharashtra,"Pune, Maharashtra",0.0122,28,0.3681,28
+"Technical Program Manager, Alexa AI Developer Tech",Amazon,"Pune, Maharashtra",0.0122,29,0.3688,27
+Python Fullstack Developer Agentic AI,Wissen Technology,"Pune, Maharashtra",0.0273,22,0.2836,30
+AI Engineer,Syngenta Group,"Pune, Maharashtra",0.0357,20,0.4556,16
+Freelance Data Engineer – AI Sales Development Representative,thehivecareers.co,"Pune, Maharashtra",0.0555,14,0.4688,15
